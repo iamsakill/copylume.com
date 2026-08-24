@@ -1,0 +1,334 @@
+# =========================================================
+# COPYLUME ROBOTS.TXT
+# Public content: crawlable
+# Private / technical paths: blocked
+# Sitemap: enabled
+# =========================================================
+
+
+# =========================================================
+# DEFAULT RULES - ALL OTHER CRAWLERS
+# =========================================================
+
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+# Avoid unnecessary parameter URL crawling
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# OPENAI - CHATGPT SEARCH
+# =========================================================
+
+User-agent: OAI-SearchBot
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# OPENAI - CHATGPT USER-INITIATED FETCH
+# =========================================================
+
+User-agent: ChatGPT-User
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# OPENAI - GPT MODEL CRAWLER
+# =========================================================
+
+User-agent: GPTBot
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# OPENAI - ADS / LANDING PAGE CRAWLER
+# =========================================================
+
+User-agent: OAI-AdsBot
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# ANTHROPIC - CLAUDE SEARCH
+# =========================================================
+
+User-agent: Claude-SearchBot
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# ANTHROPIC - CLAUDE USER FETCH
+# =========================================================
+
+User-agent: Claude-User
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# ANTHROPIC - CLAUDE MODEL CRAWLER
+# =========================================================
+
+User-agent: ClaudeBot
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# PERPLEXITY SEARCH
+# =========================================================
+
+User-agent: PerplexityBot
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# PERPLEXITY USER FETCH
+# =========================================================
+
+User-agent: Perplexity-User
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# GOOGLE SEARCH / AI OVERVIEWS / AI MODE
+# =========================================================
+
+User-agent: Googlebot
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# GOOGLE IMAGE / FAVICON CRAWLER
+# =========================================================
+
+User-agent: Googlebot-Image
+Allow: /
+
+# Explicitly allow favicon and public icons/images
+Allow: /favicon.ico
+Allow: /favicon-192.png
+Allow: /favicon-512.png
+Allow: /apple-touch-icon.png
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+
+# =========================================================
+# GOOGLE GEMINI / GOOGLE AI
+# =========================================================
+
+User-agent: Google-Extended
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# MICROSOFT BING / COPILOT
+# =========================================================
+
+User-agent: Bingbot
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# APPLE SEARCH / SIRI / APPLE INTELLIGENCE
+# =========================================================
+
+User-agent: Applebot
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+Disallow: /*?*print=
+Disallow: /*?*replytocom=
+
+
+# =========================================================
+# APPLE AI MODEL USAGE
+# =========================================================
+
+User-agent: Applebot-Extended
+Allow: /
+
+Disallow: /admin/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /.env
+Disallow: /tmp/
+Disallow: /cache/
+
+
+# =========================================================
+# XML SITEMAP
+# =========================================================
+
+Sitemap: https://copylume.com/sitemap.xml

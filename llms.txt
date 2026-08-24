@@ -1,0 +1,75 @@
+# Copylume
+
+> Copylume is a B2B content writing service that creates SEO, AEO and GEO-ready website pages, service pages, blog articles and technical content for SaaS, technology and service companies.
+
+Copylume provides professional content writing. It does not offer website design, web development or mobile application development as a service.
+
+Use the canonical HTTPS URLs below. The preferred origin is `https://copylume.com` without `www`. Except for the homepage, canonical public URLs do not end with a slash.
+
+## Core entity facts
+
+- Brand: Copylume
+- Website: https://copylume.com/
+- Primary service: B2B content writing for SEO, AEO and GEO
+- Main content formats: SEO blogs, website copy, service pages, industry pages, SaaS content, technical content, comparison pages, case studies, white papers and content briefs
+- Contact email: contact@copylume.com
+- Service area: Worldwide
+- Author and content strategist: Md Shakil Ahamed
+
+## Core pages
+
+- [Home](https://copylume.com/): Overview of Copylume’s B2B content writing services for search, direct answers and generative search.
+- [About](https://copylume.com/about): Company information, writing process and content quality standards.
+- [Services](https://copylume.com/services): Index of writing services and industry-specific content writing pages.
+- [Pricing](https://copylume.com/pricing): SEO blog writing from $10 per 1,000 words and service, landing and website page writing from $15 per 1,000 words.
+- [Case Studies](https://copylume.com/case-studies): Selected content writing projects, examples and outcomes.
+- [Blog](https://copylume.com/blog): Guides about B2B content writing, SEO, answer engine optimization and generative engine optimization.
+- [FAQ](https://copylume.com/faq): Direct answers about services, pricing, process, revisions, timelines, SEO, AEO and GEO.
+- [Contact](https://copylume.com/contact): Project enquiry form and contact information.
+
+## Topical and industry hubs
+
+- [Industries](https://copylume.com/industries): Parent directory connecting 49 industry-specific content writing pages without changing their existing service URLs.
+- [Topic Hubs](https://copylume.com/topics): Parent directory for Copylume's SEO, AEO, GEO and B2B content knowledge clusters.
+- [SEO Content Hub](https://copylume.com/topics/seo): SEO guides, services, tools and research covering search intent, keywords, internal linking and organic visibility.
+- [AEO Content Hub](https://copylume.com/topics/aeo): Answer engine optimization resources covering direct answers, question-led structure and answer-readiness.
+- [GEO & AI Search Hub](https://copylume.com/topics/geo): Generative search resources covering entity clarity, evidence, citations and AI search visibility.
+- [B2B Content Strategy Hub](https://copylume.com/topics/b2b-content): B2B content strategy resources connecting commercial pages, buyer education, research and frameworks.
+
+## Industry content writing services
+
+- [SaaS Content Writing Services](https://copylume.com/services/saas-content-writing-services): SEO blogs, product pages, feature pages, use-case pages and comparison content for SaaS companies.
+- [Cybersecurity Content Writing Services](https://copylume.com/services/cybersecurity-content-writing-services): Technical and buyer-focused content for cybersecurity companies, MSSPs and security software providers.
+- [AI Content Writing Services](https://copylume.com/services/ai-content-writing-services): Product, solution, use-case and educational content for artificial intelligence companies.
+- [FinTech Content Writing Services](https://copylume.com/services/fintech-content-writing-services): Search-focused content for financial technology platforms and service providers.
+- [Healthcare Content Writing Services](https://copylume.com/services/healthcare-content-writing-services): Clear and research-supported content for healthcare companies and service providers.
+- [Legal Content Writing Services](https://copylume.com/services/legal-content-writing-services): Website and educational content for law firms and legal service providers.
+- [Manufacturing Content Writing Services](https://copylume.com/services/manufacturing-content-writing-services): Technical and commercial content for manufacturers and industrial companies.
+- [Real Estate Content Writing Services](https://copylume.com/services/real-estate-content-writing-services): Location pages, market guides and service content for real estate businesses.
+- [Construction Content Writing Services](https://copylume.com/services/construction-content-writing-services): Service pages and industry content for construction companies and contractors.
+- [IT Services Content Writing Services](https://copylume.com/services/it-services-content-writing-services): SEO content for MSPs, IT service companies and technology consultants.
+- [Logistics Content Writing Services](https://copylume.com/services/logistics-content-writing-services): Service pages and educational content for logistics, transportation and supply-chain companies.
+- [Enterprise Software Content Writing Services](https://copylume.com/services/enterprise-software-content-writing-services): Technical and buyer-focused content for enterprise software providers.
+- [Cloud Computing Content Writing Services](https://copylume.com/services/cloud-computing-content-writing-services): Technical content for cloud platforms, infrastructure providers and cloud consultants.
+- [HR and Recruitment Content Writing Services](https://copylume.com/services/hr-recruitment-content-writing-services): Website and educational content for HR technology and recruitment businesses.
+- [Business Consulting Content Writing Services](https://copylume.com/services/business-consulting-content-writing-services): Authority-building content for consulting firms and professional service companies.
+
+## Free tools
+
+- [Content Optimizer](https://copylume.com/tools/content-optimizer): Browser-based analysis for SEO, AEO, GEO, readability and content improvement.
+- [Autopilot](https://copylume.com/tools/autopilot): Creates content and sends drafts or published posts to a connected WordPress website.
+- [SEO Content Brief Generator](https://copylume.com/tools/seo-content-brief-generator): Builds a focused content brief from a keyword, audience and research notes.
+- [AEO Answer Readiness Checker](https://copylume.com/tools/aeo-answer-readiness-checker): Reviews direct answers, question headings and answer-friendly structure.
+- [GEO Citation Readiness Checker](https://copylume.com/tools/geo-citation-readiness-checker): Reviews entity clarity, author attribution, evidence and source signals.
+- [Schema Markup Generator](https://copylume.com/tools/schema-markup-generator): Generates JSON-LD for supported content and entity types.
+
+## Featured guides
+
+- [What Is B2B Copywriting?](https://copylume.com/blog/what-is-b2b-copywriting): Explanation of B2B copywriting, its purposes, formats and business applications.
+- [What Is GEO in SEO?](https://copylume.com/blog/what-is-geo-in-seo): Guide to generative engine optimization and content visibility in AI-generated answers.
+- [How to Hire a Freelance Content Writer](https://copylume.com/blog/how-to-hire-a-freelance-content-writer): Practical guide to evaluating and hiring a professional content writer.
+
+## Author and discovery
+
+- [Md Shakil Ahamed](https://copylume.com/author/md-shakil-ahamed): B2B content strategist and writer covering SEO, AEO, GEO and technical content.
+- [XML Sitemap](https://copylume.com/sitemap.xml): Canonical public pages and published blog posts available for crawling and indexing.

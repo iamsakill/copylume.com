@@ -1,0 +1,135 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+RewriteEngine On
+RewriteBase /
+
+# One production origin: HTTPS and non-www.
+RewriteCond %{HTTP_HOST} !^copylume\.com$ [NC]
+RewriteRule ^ https://copylume.com%{REQUEST_URI} [R=301,L,NE]
+
+# Respect HTTPS terminated by a proxy/CDN and avoid redirect loops.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://copylume.com%{REQUEST_URI} [R=301,L,NE]
+
+# Retire the old logo URL that still appears in historical crawler requests.
+# RewriteRule receives a URL-decoded path, so [ ] matches the old %20 segment.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^assets/images/uploads/site[ ]images/CopyLume\.webp$ /assets/images/uploads/site-logo.png [R=301,L,NE,NC]
+
+# Applicant resumes are private documents. Never serve them from the public site.
+# Legacy resume URLs return 410 Gone so search engines can drop them from indexes.
+RewriteRule ^assets/uploads/resumes(?:/|$) - [G,L,NC]
+
+# Application source directories are never public routes.
+RewriteRule ^(?:config|database|includes)(?:/|$) - [F,L,NC]
+
+# Redirect direct requests for public PHP files to their clean URLs.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]) [NC]
+RewriteRule ^index\.php$ / [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+sitemap\.php(?:[?\s]) [NC]
+RewriteRule ^sitemap\.php$ /sitemap.xml [R=301,L,NE]
+
+# The old generic industries page overlaps the current services index.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^industries(?:\.php)?/?$ /services [R=301,L,NE,NC]
+
+# Consolidate old tool URLs into the current /tools/ namespace.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^autopilot(?:\.php)?/?$ /tools/autopilot [R=301,L,NE,NC]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^content-optimizer(?:\.php)?/?$ /tools/content-optimizer [R=301,L,NE,NC]
+
+# Legacy singular service URLs always resolve to the current plural URL.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^services/([a-z0-9-]+-service)(?:\.php)?/?$ /services/$1s [R=301,L,NE,NC]
+
+# Move old root-level service URLs into /services/ without changing the slug.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^([a-z0-9-]+-services)(?:\.php)?/?$ /services/$1 [R=301,L,NE,NC]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^([a-z0-9-]+-service)(?:\.php)?/?$ /services/$1s [R=301,L,NE,NC]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.php(?:[?\s]) [NC]
+RewriteRule ^(about|blog|career|case-studies|contact|decodes-framework|disclaimer|faq|pricing|privacy-policy|satisfied-clients|services|terms-and-conditions|login|logout|signup)\.php$ /$1 [R=301,L,NE,NC]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+services/[^?\s]+\.php(?:[?\s]) [NC]
+RewriteRule ^services/([a-z0-9-]+)\.php$ /services/$1 [R=301,L,NE,NC]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+author/[^?\s]+\.php(?:[?\s]) [NC]
+RewriteRule ^author/([a-z0-9-]+)\.php$ /author/$1 [R=301,L,NE,NC]
+
+# tool-suite.php is an internal template, not a public page.
+RewriteRule ^tools/tool-suite(?:\.php)?/?$ - [F,L,NC]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+tools/[^?\s]+\.php(?:[?\s]) [NC]
+RewriteRule ^tools/([a-z0-9-]+)\.php$ /tools/$1 [R=301,L,NE,NC]
+
+# Consolidate the duplicate AI content statistics URL into the canonical research page.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^statistics/ai-content-writing-statistics/?$ /statistics/content-writing-statistics [R=301,L,NE,NC]
+
+# Statistics are physical directories but the site's canonical URLs are slashless.
+# Route them directly to their index.php files to prevent Apache DirectorySlash
+# from redirecting /statistics back to /statistics/ and creating a loop.
+RewriteRule ^statistics$ statistics/index.php [L,QSA,NC]
+
+RewriteCond %{DOCUMENT_ROOT}/statistics/$1/index.php -f
+RewriteRule ^statistics/([a-z0-9-]+)$ statistics/$1/index.php [L,QSA,NC]
+
+# Canonical public URLs are slashless, except the homepage.
+RewriteCond %{REQUEST_URI} !^/$
+RewriteCond %{REQUEST_URI} !^/(?:admin|api|assets|config|database|downloads|includes)(?:/|$) [NC]
+RewriteRule ^(.+)/$ /$1 [R=301,L,NE]
+
+# Public routes.
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^services$ services/index.php [L,QSA]
+RewriteRule ^blog/([^/]+)$ blog-single.php?slug=$1 [L,QSA,B]
+RewriteRule ^author/([a-z0-9-]+)$ author/md-shakil-ahamed.php?author=$1 [L,QSA,NC]
+
+RewriteCond %{DOCUMENT_ROOT}/tools/$1.php -f
+RewriteRule ^tools/([a-z0-9-]+)$ tools/$1.php [L,QSA,NC]
+
+RewriteCond %{DOCUMENT_ROOT}/services/$1.php -f
+RewriteRule ^services/([a-z0-9-]+)$ services/$1.php [L,QSA,NC]
+
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^([a-z0-9-]+)$ $1.php [L,QSA,NC]
+
+ErrorDocument 404 /404.php
+
+# Never serve application internals or logs as public files.
+<FilesMatch "^(?:\.env|error_log|composer\.(?:json|lock)|package(?:-lock)?\.json|.*\.(?:ini|log|sql))$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 year"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+</IfModule>

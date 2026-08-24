@@ -1,0 +1,189 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+RewriteEngine On
+RewriteBase /
+
+# ----------------------------------------------------------------------
+# Canonical URL cleanup
+# ----------------------------------------------------------------------
+# Normalize old/duplicate public URLs before the generic host/protocol rule.
+# Targets below are absolute HTTPS/non-www URLs so HTTP, www, trailing-slash,
+# .php and legacy path variants collapse to the final URL in a single 301.
+
+# Retire the old logo URL that still appears in historical crawler requests.
+# RewriteRule receives a URL-decoded path, so [ ] matches the old %20 segment.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^assets/images/uploads/site[ ]images/CopyLume\.webp$ https://copylume.com/assets/images/uploads/site-logo.png [R=301,L,NE,NC]
+
+# Applicant resumes are private documents. Never serve them from the public site.
+# Legacy resume URLs return 410 Gone so search engines can drop them from indexes.
+RewriteRule ^assets/uploads/resumes(?:/|$) - [G,L,NC]
+
+# Application source directories are never public routes.
+RewriteRule ^(?:config|database|includes)(?:/|$) - [F,L,NC]
+
+# Direct physical public files -> canonical clean routes.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]) [NC]
+RewriteRule ^index\.php$ https://copylume.com/ [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+sitemap\.php(?:[?\s]) [NC]
+RewriteRule ^sitemap\.php$ https://copylume.com/sitemap.xml [R=301,L,NE]
+
+# Consolidate old tool URLs into the current /tools/ namespace.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^autopilot(?:\.php)?/?$ https://copylume.com/tools/autopilot [R=301,L,NE,NC]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^content-optimizer(?:\.php)?/?$ https://copylume.com/tools/content-optimizer [R=301,L,NE,NC]
+
+# Consolidate the duplicate AI-content statistics URL.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^statistics/ai-content-writing-statistics/?$ https://copylume.com/statistics/content-writing-statistics [R=301,L,NE,NC]
+
+# Legacy singular service URLs -> the real plural service page.
+# The file check prevents arbitrary/spam *-service URLs from becoming redirects.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{DOCUMENT_ROOT}/services/$1s.php -f
+RewriteRule ^services/([a-z0-9-]+-service)(?:\.php)?/?$ https://copylume.com/services/$1s [R=301,L,NE,NC]
+
+# Old root-level service URLs -> the real /services/ page.
+# Only redirect when the destination file actually exists.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{DOCUMENT_ROOT}/services/$1.php -f
+RewriteRule ^([a-z0-9-]+-services)(?:\.php)?/?$ https://copylume.com/services/$1 [R=301,L,NE,NC]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{DOCUMENT_ROOT}/services/$1s.php -f
+RewriteRule ^([a-z0-9-]+-service)(?:\.php)?/?$ https://copylume.com/services/$1s [R=301,L,NE,NC]
+
+# Root public .php files -> clean URLs.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.php(?:[?\s]) [NC]
+RewriteRule ^(about|blog|career|case-studies|contact|decodes-framework|disclaimer|faq|industries|pricing|privacy-policy|satisfied-clients|services|terms-and-conditions|topics|login|logout|signup)\.php$ https://copylume.com/$1 [R=301,L,NE,NC]
+
+# Child service .php files -> clean URLs only when the service file exists.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+services/[^?\s]+\.php(?:[?\s]) [NC]
+RewriteCond %{DOCUMENT_ROOT}/services/$1.php -f
+RewriteRule ^services/([a-z0-9-]+)\.php$ https://copylume.com/services/$1 [R=301,L,NE,NC]
+
+# Author .php variants -> clean URL.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+author/[^?\s]+\.php(?:[?\s]) [NC]
+RewriteRule ^author/([a-z0-9-]+)\.php$ https://copylume.com/author/$1 [R=301,L,NE,NC]
+
+# The tools directory has one canonical public hub URL: /tools.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+tools/index\.php(?:[?\s]) [NC]
+RewriteRule ^tools/index\.php$ https://copylume.com/tools [R=301,L,NE,NC]
+
+# tool-suite.php is an internal template, not a public page.
+RewriteRule ^tools/tool-suite(?:\.php)?/?$ - [F,L,NC]
+
+# Public tool .php variants -> clean URL only when the target exists.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+tools/[^?\s]+\.php(?:[?\s]) [NC]
+RewriteCond %{DOCUMENT_ROOT}/tools/$1.php -f
+RewriteRule ^tools/([a-z0-9-]+)\.php$ https://copylume.com/tools/$1 [R=301,L,NE,NC]
+
+# Canonical public URLs are slashless except the homepage.
+# Run this before host/protocol normalization so www/http + slash variants
+# also collapse in one hop. Exclude physical/internal directories.
+RewriteCond %{REQUEST_URI} !^/$
+RewriteCond %{REQUEST_URI} !^/(?:\.well-known|admin|api|assets|config|database|downloads|includes)(?:/|$) [NC]
+RewriteRule ^(.+)/$ https://copylume.com/$1 [R=301,L,NE]
+
+# One production origin: HTTPS and non-www.
+# Keep host and protocol checks separate so proxy/CDN HTTPS does not suppress
+# a necessary www -> non-www redirect.
+RewriteCond %{HTTP_HOST} !^copylume\.com$ [NC]
+RewriteRule ^ https://copylume.com%{REQUEST_URI} [R=301,L,NE]
+
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://copylume.com%{REQUEST_URI} [R=301,L,NE]
+
+# /industries is a dedicated industry silo hub.
+
+# Statistics are physical directories but the site's canonical URLs are slashless.
+# Route them directly to their index.php files to prevent Apache DirectorySlash
+# from redirecting /statistics back to /statistics/ and creating a loop.
+RewriteRule ^statistics$ statistics/index.php [L,QSA,NC]
+
+RewriteCond %{DOCUMENT_ROOT}/statistics/$1/index.php -f
+RewriteRule ^statistics/([a-z0-9-]+)$ statistics/$1/index.php [L,QSA,NC]
+
+# /tools is a physical directory but its canonical public URL is slashless.
+# Handle it here before mod_dir can add a slash and create a redirect loop.
+RewriteRule ^tools$ tools/index.php [L,QSA,NC]
+
+# Public routes.
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^industries$ industries.php [L,QSA,NC]
+RewriteRule ^topics$ topics.php [L,QSA,NC]
+RewriteRule ^topics/(seo|aeo|geo|b2b-content)$ topic.php?topic=$1 [L,QSA,NC]
+RewriteRule ^services$ services/index.php [L,QSA]
+RewriteRule ^blog/([^/]+)$ blog-single.php?slug=$1 [L,QSA,B]
+RewriteRule ^author/([a-z0-9-]+)$ author/md-shakil-ahamed.php?author=$1 [L,QSA,NC]
+
+RewriteCond %{DOCUMENT_ROOT}/tools/$1.php -f
+RewriteRule ^tools/([a-z0-9-]+)$ tools/$1.php [L,QSA,NC]
+
+RewriteCond %{DOCUMENT_ROOT}/services/$1.php -f
+RewriteRule ^services/([a-z0-9-]+)$ services/$1.php [L,QSA,NC]
+
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^([a-z0-9-]+)$ $1.php [L,QSA,NC]
+
+ErrorDocument 404 /404.php
+
+# Never serve application internals or logs as public files.
+<FilesMatch "^(?:\.env|error_log|composer\.(?:json|lock)|package(?:-lock)?\.json|.*\.(?:ini|log|sql))$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# Compress text-based responses when mod_deflate is available.
+# This reduces transfer size for HTML, CSS, JavaScript, JSON, XML and SVG.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css
+  AddOutputFilterByType DEFLATE text/javascript application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE application/json application/xml text/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 year"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+</IfModule>
+
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php8_module>
+   php_value error_log "/home/copylum1/public_html/error_log"
+   php_flag log_errors On
+</IfModule>
+<IfModule lsapi_module>
+   php_value error_log "/home/copylum1/public_html/error_log"
+   php_flag log_errors On
+</IfModule>
+# END cPanel-generated php ini directives, do not edit
